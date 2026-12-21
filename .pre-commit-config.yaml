@@ -3,3 +3,30 @@ repos:
     rev: v8.30.1
     hooks:
       - id: gitleaks
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-merge-conflict
+
+  - repo: local
+    hooks:
+      - id: go-build
+        name: go build
+        entry: mise exec -- go build -o /dev/null ./...
+        language: system
+        pass_filenames: false
+
+      - id: go-test
+        name: go test
+        entry: mise exec -- go test ./...
+        language: system
+        pass_filenames: false
+
+      - id: gofmt
+        name: gofmt
+        entry: bash -c 'out=$(mise exec -- gofmt -l .); if [ -n "$out" ]; then echo "$out"; exit 1; fi'
+        language: system
+        pass_filenames: false

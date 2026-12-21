@@ -2,13 +2,13 @@ package recoveryjournal
 
 // ChannelJournal contains the top level hierarchy for all channels.
 type ChannelJournal struct {
-    // Channels contains channel journal state. Index is MIDI channel. (0-15)
+	// Channels contains channel journal state. Index is MIDI channel. (0-15)
 	Channels map[uint8]Chapters
 }
 
 // Chapters contains the chapters for a channel.
 type Chapters struct {
-	ChapterN[] ChapterN
+	ChapterN []ChapterN
 }
 
 /*

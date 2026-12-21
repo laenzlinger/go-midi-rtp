@@ -24,15 +24,13 @@ type RecoveryJournal struct {
 }
 
 /*
+	   0                   1                   2
+	   0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3
+	  +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+	  |S|Y|A|H|TOTCHAN|   Checkpoint Packet Seqnum    |
+	  +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 
-   0                   1                   2
-   0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3
-  +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-  |S|Y|A|H|TOTCHAN|   Checkpoint Packet Seqnum    |
-  +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-
-		Figure 8 -- Recovery Journal Header
-
+			Figure 8 -- Recovery Journal Header
 */
 const (
 	headerSFlag = 0x80 // Single Package Loss
